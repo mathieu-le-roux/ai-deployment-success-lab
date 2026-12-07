@@ -4,7 +4,7 @@ import argparse, json, os, sys, time, pathlib, concurrent.futures as cf
 sys.path.insert(0,"pipeline"); sys.path.insert(0,"scripts")
 import score
 ap=argparse.ArgumentParser(); ap.add_argument("--models",nargs="+",required=True); ap.add_argument("--limit",type=int,default=40)
-ap.add_argument("--workers",type=int,default=16); ap.add_argument("--novision",action="store_true"); ap.add_argument('--budget',type=int,default=0); a=ap.parse_args()
+ap.add_argument("--workers",type=int,default=6); ap.add_argument("--novision",action="store_true"); ap.add_argument('--budget',type=int,default=0); a=ap.parse_args()
 import run
 CACHE=pathlib.Path('runs/cache'); 
 def cached(c,m,index,vision):

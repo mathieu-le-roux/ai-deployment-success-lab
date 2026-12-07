@@ -1,0 +1,50 @@
+import { useState } from 'react'
+import { useApp } from '../ctx.js'
+
+const MODEL_ORDER = ['mistral-small-latest', 'mistral-large-latest', 'ministral-14b-latest', 'deepseek-v4-1-flash-1017', 'zai-glm-5-3-flash']
+const NAMES = { 'mistral-small-latest': 'Small 4', 'mistral-large-latest': 'Large 4', 'ministral-14b-latest': 'Ministral 14B', 'deepseek-v4-1-flash-1017': 'DeepSeek V4.1 Flash', 'zai-glm-5-3-flash': 'GLM 5.3 Flash' }
+
+export default function Triage() {
+  const { data, t, lang, DEFECT, SEV, OWNER, BASIS } = useApp()
+  const [id, setId] = useState(data.cases[0].id)
+  const [model, setModel] = useState('mistral-small-latest')
+  const c = data.cases.find(x => x.id === id)
+  const r = c.preds[model]; const p = r.pred; const g = c.gold
+  const L = i => (lang === 'fr' ? i[0] : i[1])
+  const same = (a, b) => a === b
+  const sevOk = same(p.severity, g.severity), typeOk = same(p.defect_type, g.defect_type)
+  const retrieved = r.retrieved.filter(x => x !== 'ROUTING')
+  return (
+    <main className="fade">
+      <div className="page-head">
+        <div><h1>{t('Une NCR pré-remplie, sourcée, jamais décidée.', 'An NCR drafted and sourced, never decided.')}</h1>
+          <p className="lede">{t('Photo + fiche de contrôle + extraits de procédure. Chaque champ du brouillon indique d\u2019où il vient. La disposition reste une décision humaine.', 'Photo + inspection sheet + procedure extracts. Every field says where it comes from. Disposition stays a human decision.')}</p></div>
+      </div>
+      <div className="grid tri">
+        <aside className="card cases" aria-label="Cas">
+          <h3 style={{ padding: '6px 8px 0' }}>{t('Cas', 'Cases')} <span className="mono">{data.cases.length}</span></h3>
+          <ol>{data.cases.map(x => <li key={x.id}><button aria-current={x.id === id} onClick={() => setId(x.id)}><span className={'sev ' + x.gold.severity} /><span className="mono">{x.id.replace('case', '#')}</span><span style={{ opacity: .7, fontSize: 11.5 }}>{x.variant === 'core' ? '' : x.variant.replace('_', ' ')}</span></button></li>)}</ol>
+        </aside>
+        <section className="card">
+          <h3>{t('Preuves', 'Evidence')} <span className="tag">SYNTHETIC</span></h3>
+          <div className="photo"><img src={c.image} alt={t('Photo du défaut (synthétique)', 'Defect photo (synthetic)')} /><span className="cap">PHOTO · {c.domain}</span></div>
+          <div className="sheet"><img src={c.sheet} alt={t('Fiche de contrôle scannée (synthétique)', 'Scanned inspection sheet (synthetic)')} /></div>
+        </section>
+        <section className="card">
+          <h3>{t('Brouillon de NCR', 'NCR draft')} <span className="mono">{c.id}</span></h3>
+          <div className="models" role="group" aria-label="Model">{MODEL_ORDER.map(m => <button key={m} aria-pressed={m === model} onClick={() => setModel(m)}>{NAMES[m]}</button>)}</div>
+          <dl>
+            <div className="f"><dt>{t('Défaut', 'Defect')}</dt><dd>{L(DEFECT[p.defect_type] || [p.defect_type, p.defect_type])}<small>{t('Étiquette brouillon : ', 'Draft label: ')}{L(DEFECT[g.defect_type])} <span className={'agree ' + (typeOk ? 'yes' : 'no')}>{typeOk ? '✓' : '≠'}</span></small></dd><span className="tag src">{t('PHOTO + FICHE', 'PHOTO + SHEET')}</span></div>
+            <div className="f"><dt>{t('Mesure lue', 'Measure read')}</dt><dd>{p.measure_read || '—'}</dd><span className="tag src">{t('FICHE', 'SHEET')}</span></div>
+            <div className="f"><dt>{t('Gravité', 'Severity')}</dt><dd>{L(SEV[p.severity])}<small>{t('base : ', 'basis: ')}{L(BASIS[p.severity_basis] || [p.severity_basis, p.severity_basis])} · {t('étiquette brouillon : ', 'draft label: ')}{L(SEV[g.severity])} <span className={'agree ' + (sevOk ? 'yes' : 'no')}>{sevOk ? '✓' : '≠'}</span></small></dd><div><span className="tag src">{p.procedure}</span><div className="conf" title={'confiance ' + p.confidence}><i style={{ width: (p.confidence * 100) + '%' }} /></div></div></div>
+            <div className="f"><dt>{t('Règle citée', 'Rule cited')}</dt><dd>{p.cited_rule}</dd><span className="tag src">PROC</span></div>
+            <div className="f"><dt>{t('Responsable', 'Owner')}</dt><dd>{L(OWNER[p.owner] || [p.owner, p.owner])}{p.copy_to?.length ? <small>{t('copie : ', 'cc: ')}{p.copy_to.map(o => L(OWNER[o] || [o, o])).join(', ')}</small> : null}<small>{t('étiquette brouillon : ', 'draft label: ')}{L(OWNER[g.owner])}{g.copy_to.length ? ' + ' + g.copy_to.join(', ') : ''}</small></dd><span className="tag src">ROUTING</span></div>
+            <div className="f"><dt>{t('Incertitude', 'Uncertainty')}</dt><dd><small style={{ color: 'var(--ink2)' }}>{p.uncertainty_note}</small></dd><span /></div>
+          </dl>
+          <div className="trace"><span>{t('latence', 'latency')} <b>{r.latency_s.toFixed(1)} s</b></span><span>tokens <b>{r.usage.prompt_tokens}→{r.usage.completion_tokens}</b></span>{r.usage.completion_tokens_details?.reasoning_tokens ? <span>{t('raisonnement', 'reasoning')} <b>{r.usage.completion_tokens_details.reasoning_tokens}</b></span> : null}<span>{t('coût', 'cost')} <b>${r.cost_usd.toFixed(4)}</b></span><span>{t('extraits', 'excerpts')} <b>{retrieved.join(' · ')}</b></span></div>
+          <div className="human"><b>{t('Décision humaine requise', 'Human decision required')}</b><p>{t('La disposition (accepter, retoucher, rebuter) appartient au MRB. Ce brouillon ne propose ni réparation ni acceptation.', 'Disposition (accept, rework, scrap) belongs to the MRB. This draft proposes no repair and no acceptance.')}</p></div>
+        </section>
+      </div>
+    </main>
+  )
+}

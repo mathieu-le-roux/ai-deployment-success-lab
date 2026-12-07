@@ -16,7 +16,10 @@ def chat(model,messages,schema=None,temperature=0.0,timeout=120):
     if eff and any(k in model for k in ("large","glm","medium")): body["reasoning_effort"]=eff
     if schema: body["response_format"]={"type":"json_schema","json_schema":{"name":"ncr","schema":schema,"strict":True}}
     t=time.time()
-    r=httpx.post(f"{BASE_URL}/chat/completions",headers={"Authorization":f"Bearer {API_KEY}"},json=body,timeout=timeout)
+    for attempt in range(6):
+        r=httpx.post(f"{BASE_URL}/chat/completions",headers={"Authorization":f"Bearer {API_KEY}"},json=body,timeout=timeout)
+        if r.status_code in (429,500,502,503): time.sleep(2*(attempt+1)); continue
+        break
     lat=time.time()-t; r.raise_for_status(); j=r.json(); u=j.get("usage",{})
     pin,pout=PRICES.get(model,(0,0))
     cost=(u.get("prompt_tokens",0)*pin+u.get("completion_tokens",0)*pout)/1e6
