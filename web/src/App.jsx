@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { tr as trFn, DEFECT, SEV, OWNER, BASIS } from './i18n.js'
+import Live from './views/Live.jsx'
 import Triage from './views/Triage.jsx'
 import Bench from './views/Bench.jsx'
 import Cockpit from './views/Cockpit.jsx'
@@ -16,6 +17,7 @@ const MODES = [
 const VIEWS = [
   ['cockpit', 'Cockpit', 'Cockpit'],
   ['qbr', 'QBR et voix client', 'QBR and VoC'],
+  ['live', 'Atelier live', 'Live lab'],
   ['triage', 'Triage NCR', 'NCR triage'],
   ['bench', 'Banc d\u2019essai', 'Eval bench'],
   ['drift', 'Dérive et mise à jour', 'Drift and update'],
@@ -44,7 +46,7 @@ export default function App() {
           <div className="seg" role="group" aria-label="Langue">{['fr', 'en'].map(l => <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}</div>
         </header>
         <div className="banner"><b>SYNTHETIC</b>{t('Client fictif, données fictives, documents fictifs. Étiquettes en cours de relecture : tous les chiffres sont provisoires.', 'Fictional client, data and documents. Labels are under review: every figure is provisional.')}</div>
-        {!data ? <p className="lede">…</p> : { cockpit: <Cockpit />, qbr: <Qbr />, triage: <Triage />, bench: <Bench />, drift: <Drift />, handover: <Handover /> }[view] || <Cockpit />}
+        {!data ? <p className="lede">…</p> : { cockpit: <Cockpit />, qbr: <Qbr />, live: <Live />, triage: <Triage />, bench: <Bench />, drift: <Drift />, handover: <Handover /> }[view] || <Cockpit />}
         <footer className="foot"><span>{t('Démonstration technique. Aucune donnée réelle, aucun client réel.', 'Technical demonstration. No real data, no real client.')}</span><span className="mono">TRACE · v0.1 · {new Date().getFullYear()}</span></footer>
       </div>
     </Ctx.Provider>
