@@ -2,6 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { DEFECT, SEV, OWNER, BASIS } from './i18n.js'
 import Triage from './views/Triage.jsx'
 import Bench from './views/Bench.jsx'
+import Cockpit from './views/Cockpit.jsx'
+import Qbr from './views/Qbr.jsx'
+import Drift from './views/Drift.jsx'
+import Handover from './views/Handover.jsx'
 import { Ctx } from './ctx.js'
 
 const MODES = [
@@ -10,16 +14,20 @@ const MODES = [
   { id: 'air', fr: 'Hors réseau', en: 'Air-gapped', egress: ['0 octet sortant · modèle local', '0 outbound bytes · local model'] },
 ]
 const VIEWS = [
+  ['cockpit', 'Cockpit', 'Cockpit'],
+  ['qbr', 'QBR et voix client', 'QBR and VoC'],
   ['triage', 'Triage NCR', 'NCR triage'],
   ['bench', 'Banc d\u2019essai', 'Eval bench'],
+  ['drift', 'Dérive et mise à jour', 'Drift and update'],
+  ['handover', 'Passation', 'Handover'],
 ]
 
 export default function App() {
   const [lang, setLang] = useState('fr')
   const [mode, setMode] = useState('api')
-  const [view, setView] = useState(() => location.hash.slice(1) || 'triage')
+  const [view, setView] = useState(() => location.hash.slice(1) || 'cockpit')
   const [data, setData] = useState(null)
-  useEffect(() => { Promise.all([fetch('data/cases.json').then(r => r.json()), fetch('data/metrics.json').then(r => r.json())]).then(([c, m]) => setData({ cases: c.cases, metrics: m.models, labelStatus: c.label_status })) }, [])
+  useEffect(() => { Promise.all([fetch('data/cases.json').then(r => r.json()), fetch('data/metrics.json').then(r => r.json()), fetch('data/success.json').then(r => r.json())]).then(([c, m, s]) => setData({ cases: c.cases, metrics: m.models, success: s, labelStatus: c.label_status })) }, [])
   useEffect(() => { location.hash = view }, [view])
   const t = (fr, en) => (lang === 'fr' ? fr : en)
   const ctx = useMemo(() => ({ lang, t, mode, data, DEFECT, SEV, OWNER, BASIS }), [lang, mode, data])
@@ -36,7 +44,7 @@ export default function App() {
           <div className="seg" role="group" aria-label="Langue">{['fr', 'en'].map(l => <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}</div>
         </header>
         <div className="banner"><b>SYNTHETIC</b>{t('Client fictif, données fictives, documents fictifs. Étiquettes en cours de relecture : tous les chiffres sont provisoires.', 'Fictional client, data and documents. Labels are under review: every figure is provisional.')}</div>
-        {!data ? <p className="lede">…</p> : view === 'triage' ? <Triage /> : <Bench />}
+        {!data ? <p className="lede">…</p> : { cockpit: <Cockpit />, qbr: <Qbr />, triage: <Triage />, bench: <Bench />, drift: <Drift />, handover: <Handover /> }[view] || <Cockpit />}
         <footer className="foot"><span>{t('Démonstration technique. Aucune donnée réelle, aucun client réel.', 'Technical demonstration. No real data, no real client.')}</span><span className="mono">TRACE · v0.1 · {new Date().getFullYear()}</span></footer>
       </div>
     </Ctx.Provider>

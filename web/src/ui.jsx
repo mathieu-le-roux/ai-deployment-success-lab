@@ -1,0 +1,2 @@
+export const Stat = ({ v, l, sub, color }) => <div className="card stat"><div className="v" style={color ? { color } : undefined}>{v}</div><div className="l">{l}</div>{sub ? <div className="sub mono">{sub}</div> : null}</div>
+export const Hatch = ({ id }) => <pattern id={id} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#cfcbc0" strokeWidth="2" /></pattern>

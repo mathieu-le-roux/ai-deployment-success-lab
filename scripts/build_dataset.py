@@ -77,6 +77,7 @@ def render_sheet(path, cid, c, lang, with_measure, scan=True):
     im.save(path,"PNG")
 
 def photo(src,dst,mode=None):
+    if os.environ.get("SHEETS_ONLY"): return   # re-render scanned sheets only (originals not needed)
     im = Image.open(src).convert("RGB"); im.thumbnail((1024,1024))
     if mode=="blur": im=im.filter(ImageFilter.GaussianBlur(5))
     if mode=="dark": im=ImageEnhance.Brightness(im).enhance(0.35)
@@ -104,5 +105,5 @@ V=[("blur","crack"),("blur","porosity_2"),("dark","corrosion_1"),("dark","rivet_
    ("english","undercut_2"),("english","blister_3"),("english","dent_2"),("english","crack_2"),
    ("no_measure","undercut_3"),("no_measure","porosity_3"),("no_measure","corrosion_1"),("no_measure","dent_2")]
 for j,(v,k) in enumerate(V,28): mk(j,k,v)
-json.dump(cases,open(f"{OUT}/cases.json","w"),indent=1,ensure_ascii=False)
+if not os.environ.get("SHEETS_ONLY"): json.dump(cases,open(f"{OUT}/cases.json","w"),indent=1,ensure_ascii=False)
 print(len(cases),"cases")

@@ -19,6 +19,8 @@ for m,(name,desc) in MODELS.items():
     sc.update({"name":name,"desc":desc,"cost_total_usd":round(sum(r["cost_usd"] for r in rs),4),"latency_p50":lat[len(lat)//2],"latency_p95":lat[int(len(lat)*.95)-1],
       "tokens_out_mean":round(sum(r["usage"].get("completion_tokens",0) for r in rs)/len(rs)),"reasoning_tokens_mean":round(sum(r["usage"].get("completion_tokens_details",{}).get("reasoning_tokens",0) or 0 for r in rs)/len(rs)),
       "schema_errors":sum(bool(r["errors"]) for r in rs)})
+    hit=sum(1 for c,r in zip(cases,rs) if c["gold"]["procedure"] and c["gold"]["procedure"] in r.get("retrieved",[])); nn=sum(1 for c in cases if c["gold"]["procedure"])
+    sc["retrieval_hit"]=hit/nn; sc["retrieval_n"]=nn; sc["retrieval_ci"]=score.wilson(hit,nn)
     sevs=["none","minor","major","critical"]; cm={g:{p:0 for p in sevs} for g in sevs}
     for c,r in zip(cases,rs):
         g=c["gold"]["severity"]; p=r["pred"].get("severity","none"); 
@@ -27,7 +29,9 @@ for m,(name,desc) in MODELS.items():
     metrics[m]=sc
 out_cases=[]
 for i,c in enumerate(cases):
-    shutil.copy(f"data/{c['image']}",out/"img"/pathlib.Path(c["image"]).name); shutil.copy(f"data/{c['sheet']}",out/"sheets"/pathlib.Path(c["sheet"]).name)
+    for k,d in (("image","img"),("sheet","sheets")):
+        src=pathlib.Path("data")/c[k]
+        if src.exists(): shutil.copy(src,out/d/src.name)
     out_cases.append({"id":c["id"],"image":"data/img/"+pathlib.Path(c["image"]).name,"sheet":"data/sheets/"+pathlib.Path(c["sheet"]).name,"domain":c["domain"],"variant":c["variant"],"lang":c["sheet_lang"],"gold":c["gold"],
       "preds":{m:{"pred":preds[m][i]["pred"],"latency_s":preds[m][i]["latency_s"],"cost_usd":preds[m][i]["cost_usd"],"usage":preds[m][i]["usage"],"errors":preds[m][i]["errors"],"retrieved":preds[m][i].get("retrieved",[])} for m in MODELS}})
 json.dump({"label_status":"DRAFT_UNREVIEWED","cases":out_cases},open(out/"cases.json","w"),ensure_ascii=False)

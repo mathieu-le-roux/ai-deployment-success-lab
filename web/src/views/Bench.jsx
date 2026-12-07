@@ -15,13 +15,15 @@ export default function Bench() {
         <p className="lede">{t('Même pipeline, mêmes 40 cas, mêmes seuils fixés avant tout run. Intervalles de Wilson à 95 %. Trait orange : seuil de mise en production.', 'Same pipeline, same 40 cases, thresholds fixed before any run. 95% Wilson intervals. Orange tick: go-live threshold.')}</p></div></div>
       <div className="card scroll">
         <h3>{t('Résultats par modèle', 'Results by model')}<span className="tag">{t('ÉTIQUETTES BROUILLON · PROVISOIRE', 'DRAFT LABELS · PROVISIONAL')}</span></h3>
-        <table><thead><tr><th>{t('Modèle', 'Model')}</th><th>{t('Rappel critique', 'Critical recall')}</th><th>{t('Gravité exacte', 'Severity exact')}</th><th>{t('Type exact', 'Type exact')}</th><th>{t('Routage', 'Routing')}</th><th>p50 / p95</th><th>{t('Coût 40 cas', 'Cost, 40 cases')}</th><th>{t('Décision', 'Verdict')}</th></tr></thead>
+        <table><thead><tr><th>{t('Modèle', 'Model')}</th><th>{t('Rappel critique', 'Critical recall')}</th><th>{t('Gravité exacte', 'Severity exact')}</th><th>{t('Type exact', 'Type exact')}</th><th>{t('Routage', 'Routing')}</th><th>{t('Retrouvage procédure', 'Procedure retrieval')}</th><th>{t('Citation invalide', 'Invalid citation')}</th><th>p50 / p95</th><th>{t('Coût 40 cas', 'Cost, 40 cases')}</th><th>{t('Décision', 'Verdict')}</th></tr></thead>
           <tbody>{M.map(([k, m]) => <tr key={k} onClick={() => setSel(k)} style={{ cursor: 'pointer', background: sel === k ? 'var(--line2)' : 'none' }}>
             <td><b>{m.name}</b><div className="note" style={{ margin: 0 }}>{m.desc}</div></td>
             <td><div className="mono">{pct(m.critical_recall)}</div><Gauge v={m.critical_recall ?? 0} ci={m.ci.critical_recall} gate={GATES.critical_recall} /></td>
             <td><div className="mono">{pct(m.severity_exact)}</div><Gauge v={m.severity_exact} ci={m.ci.severity} gate={GATES.severity} /></td>
             <td><div className="mono">{pct(m.type_exact)}</div><Gauge v={m.type_exact} ci={m.ci.type} gate={GATES.type} /></td>
-            <td><div className="mono">{pct(m.routing_exact)}</div><Gauge v={m.routing_exact} gate={GATES.routing} /></td>
+            <td><div className="mono">{pct(m.routing_exact)}</div><Gauge v={m.routing_exact} gate={GATES.routing} /><div className="note" style={{ margin: '3px 0 0', fontSize: 11 }}>{m.cc_over_escalation ? t('+' + m.cc_over_escalation + ' copies en trop', '+' + m.cc_over_escalation + ' extra copies') : m.cc_under_escalation ? t(m.cc_under_escalation + ' copies manquées', m.cc_under_escalation + ' missed copies') : ''}</div></td>
+            <td><div className="mono">{m.retrieval_hit != null ? Math.round(m.retrieval_hit * m.retrieval_n) + '/' + m.retrieval_n : '—'}</div></td>
+            <td className="n">{pct(m.hallucinated_citation)}</td>
             <td className="n">{m.latency_p50.toFixed(1)} / {m.latency_p95.toFixed(1)} s</td>
             <td className="n">{m.cost_total_usd > 0 ? '$' + m.cost_total_usd.toFixed(2) : t('n/d', 'n/a')}</td>
             <td><span className={'verdict ' + m.verdict}>{m.verdict.replace(/_/g, ' ')}</span></td></tr>)}</tbody></table>
