@@ -1,1 +1,1 @@
-{ "functions": { "api/ncr.js": { "maxDuration": 60 } }, "buildCommand": "npm run build", "outputDirectory": "dist" }
+{ "functions": { "api/ncr.js": { "maxDuration": 60, "includeFiles": "{public/data/sheets/*.png,public/data/img/*.jpg,api/_*}" } }, "buildCommand": "npm run build", "outputDirectory": "dist" }

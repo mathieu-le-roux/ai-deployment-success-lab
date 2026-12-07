@@ -22,9 +22,10 @@ async function mistral(p, body) {
 }
 const chat = (model, messages, schema, name) => mistral('chat/completions', { model, messages, temperature: 0, response_format: { type: 'json_schema', json_schema: { name, schema, strict: true } } })
 const cost = u => ((u?.prompt_tokens || 0) * PRICE.in + (u?.completion_tokens || 0) * PRICE.out) / 1e6
-async function dataUrl(origin, rel, mime) {
-  const r = await fetch(`${origin}/data/${rel}`); if (!r.ok) throw new Error('asset')
-  return `data:${mime};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`
+async function dataUrl(rel, mime) { // assets are bundled with the function (includeFiles), no self-fetch
+  const f = [path.join(process.cwd(), 'public/data', rel), path.join(here, '../public/data', rel)].find(x => fs.existsSync(x))
+  if (!f) throw new Error('asset')
+  return `data:${mime};base64,${fs.readFileSync(f).toString('base64')}`
 }
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
@@ -40,8 +41,7 @@ export default async function handler(req, res) {
   if (dayCount >= DAILY_CAP) return res.status(429).json({ error: 'daily_cap', note: 'Daily live budget reached.' })
   hits.set(ip, [...h, now]); dayCount++
   try {
-    const t0 = Date.now(); const host = req.headers['x-forwarded-host'] || req.headers.host; const origin = process.env.ASSET_ORIGIN || `https://${host}`
-    const [sheet, img] = await Promise.all([dataUrl(origin, `sheets/${id}.png`, 'image/png'), dataUrl(origin, `img/${id}.jpg`, 'image/jpeg')])
+    const t0 = Date.now();     const [sheet, img] = await Promise.all([dataUrl(`sheets/${id}.png`, 'image/png'), dataUrl(`img/${id}.jpg`, 'image/jpeg')])
     const a = await chat(READ_MODEL, [{ role: 'system', content: "Read the inspection sheet and the photo. Return the indication as written, the measurement as written (or 'none'), and the suspected defect family. No severity judgement." },
       { role: 'user', content: [{ type: 'text', text: 'Read this sheet and photo.' }, { type: 'image_url', image_url: sheet }, { type: 'image_url', image_url: img }] }], READ_SCHEMA, 'read')
     const rd = JSON.parse(a.choices[0].message.content)
