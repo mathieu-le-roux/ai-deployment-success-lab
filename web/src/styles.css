@@ -196,3 +196,21 @@ table.rules td:nth-child(2){min-width:120px}table.rules .gk{white-space:normal;d
 table.rules.feedtab .gk,.ahead .gk{white-space:nowrap;padding:2px 8px;border-radius:2px;display:inline-block}
 .station .lede{max-width:900px}
 .station .gk::before,.station .gk::after{display:none!important}
+
+/* welcome + tour + architecture */
+.welcome{display:grid;gap:16px}.welcome .intro h1{font-size:22px!important;margin:0 0 10px;max-width:900px}
+.plain.big li{font-size:14.5px;line-height:1.5;margin:8px 0;max-width:920px}
+.livebtn.big{font-size:14px;padding:10px 18px}.cta{margin-top:14px}
+.tour{border-left:6px solid #1f3a5f!important}.tourhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.samples{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.samples .ref{width:150px}.samples .ref img{height:100px;object-fit:cover}
+.tournav{justify-content:space-between;margin-top:14px;border-top:1px solid #e1e4e8;padding-top:10px}
+.audit{font-size:11.5px;margin:6px 0 0}
+.demo3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.demo3 h4{margin:0 0 6px;font-size:13.5px;color:#14233a}.demo3 li{font-size:13px;margin:5px 0}
+@media(max-width:900px){.demo3{grid-template-columns:1fr}}
+.archx .site{border:2px solid #1f3a5f;padding:12px;background:#f7f9fc}.sitelabel{font-size:12px;font-weight:700;color:#1f3a5f;margin-bottom:10px}
+.archx .flow{display:flex;align-items:stretch;gap:6px}.archx .flow i{align-self:center;font-style:normal;color:#1f3a5f;font-weight:700}
+.archx .node{flex:1;border:1px solid #9aa4b2;background:#fff;padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}.archx .node b{font-size:12.5px;color:#14233a}.archx .node span,.archx .store span{font-size:11.5px;color:#4a5565}
+.archx .node.key{border:2px solid #ff5a1f}.archx .node.human{border:2px solid #2e7d4f;background:#f3faf5}
+.archx .store{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.archx .store>div{border:1px dashed #9aa4b2;background:#fff;padding:8px 10px;display:flex;flex-direction:column;gap:3px}.archx .store b{font-size:12px}
+.archx .demo-note{margin-top:10px;border:1px dashed #b38600;background:#fff6d6;padding:8px 10px;font-size:12px;color:#4a3d00}
+@media(max-width:900px){.archx .flow{flex-direction:column}.archx .flow i{transform:rotate(90deg)}.archx .store{grid-template-columns:1fr}}
