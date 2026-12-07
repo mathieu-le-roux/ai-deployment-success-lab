@@ -48,8 +48,8 @@ export default function Live() {
   const ov = res && OVERALL[res.overall]
   return (
     <main className="fade">
-      <div className="page-head"><div><h1>{t('Déposez une photo. Le modèle la confronte aux règles.', 'Drop a photo. The model checks it against the rules.')}</h1>
-        <p className="lede">{t('Appel réel au modèle de vision à chaque analyse. Normes fictives exprimées en règles numérotées. Le modèle s’abstient quand la preuve manque et ne décide jamais de la disposition.', 'A real vision-model call on every run. Fictional standards written as numbered rules. The model abstains when evidence is missing and never decides a disposition.')}</p></div></div>
+      <div className="page-head"><div><h1>{t('Contrôle visuel assisté', 'Assisted visual check')}</h1>
+        <p className="lede">{t('Déposez la photo de la pièce : le modèle la confronte aux règles de l’établissement. Il s’abstient quand la preuve manque et ne décide jamais de la disposition : c’est le rôle du contrôleur et du MRB.', 'Drop the photo of the part: the model checks it against the site rules. It abstains when evidence is missing and never decides a disposition: that stays with the inspector and the MRB.')}</p></div></div>
       <div className="grid live">
         <section className="card">
           <h3>{t('Photo à contrôler', 'Photo to check')} <span className="tag live-tag">{t('APPEL RÉEL', 'LIVE CALL')}</span></h3>
@@ -75,7 +75,7 @@ export default function Live() {
             <div className="human"><b>{t('Décision humaine requise', 'Human decision required')}</b><p>{t('Aucune disposition proposée. Un modèle sur photo ne mesure pas : il suspecte, cite et abstient.', 'No disposition proposed. A photo model does not measure: it suspects, cites and abstains.')}</p></div></>}
         </section>
         <section className="card wide">
-          <h3>{t('Portefeuille d’images de référence', 'Reference image portfolio')} <span className="mono">{built.length + sess.length}</span></h3>
+          <h3>{t('Images de référence du site', 'Site reference images')} <span className="mono">{built.length + sess.length}</span></h3>
           <p className="note">{t('Cochez jusqu’à 3 références : elles sont jointes à l’appel comme exemples étiquetés. Les 27 exemples de base viennent du jeu fictif (étiquettes brouillon). Vos ajouts restent dans cette session du navigateur.', 'Tick up to 3 references: they are attached to the call as labelled examples. The 27 base examples come from the fictional set (draft labels). Your additions stay in this browser session.')}</p>
           <div className="chips">{[['all', t('Toutes', 'All')], ['ok', t('Conformes', 'Conforming')], ...Object.keys(RULES).map(k => [k, RULES[k][2]])].map(([k, l]) => <button key={k} aria-pressed={std === k} onClick={() => setStd(k)}>{l}</button>)}</div>
           <div className="gallery">
@@ -89,7 +89,14 @@ export default function Live() {
             <button className="livebtn" onClick={() => refRef.current.click()}>{t('Choisir une image', 'Choose an image')}</button><input ref={refRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={e => e.target.files[0] && onRef(e.target.files[0])} /></div>
         </section>
         <section className="card wide">
-          <h3>{t('Normes fictives du client (catalogue de règles)', 'Fictional client standards (rule catalogue)')}</h3>
+          <h3>{t('Comment ça tourne sur site', 'How it runs on site')}</h3>
+          <div className="arch" role="img" aria-label={t('Architecture sur site', 'On-site architecture')}>
+            <span>{t('Poste du contrôleur (navigateur)', 'Inspector workstation (browser)')}</span><i>→</i><span>{t('Passerelle interne : validation, limites, journal local', 'Internal gateway: validation, limits, local log')}</span><i>→</i><span>{t('Modèle de vision Mistral (serveur d’inférence sur GPU du site)', 'Mistral vision model (inference server on site GPUs)')}</span>
+            <em>{t('Règles et images de référence : stockées sur site, jamais envoyées dehors.', 'Rules and reference images: stored on site, never sent out.')}</em></div>
+          <p className="note"><b>{t('Dans cette démo', 'In this demo')}</b> : {t('le même code appelle l’API Mistral depuis un aperçu cloud, avec des données fictives. Pour passer sur site, on change l’adresse du modèle (même interface, serveur local) : le reste ne bouge pas. Je ne prétends pas que ce déploiement existe ici.', 'the same code calls the Mistral API from a cloud preview, with fictional data. Going on site means changing the model address (same interface, local server): nothing else changes. This deployment does not exist here and is not claimed.')}</p>
+        </section>
+        <section className="card wide">
+          <h3>{t('Règles de l’établissement (normes fictives)', 'Site rules (fictional standards)')}</h3>
           <ul className="plain rulelist">{Object.entries(RULES).map(([k, v]) => <li key={k}><b className="mono">{v[2]}</b> {L(v)}</li>)}</ul>
           <h3 style={{ marginTop: 16 }}>{t('Garde-fous', 'Guardrails')}</h3>
           <ul className="plain"><li>{t('Entrées : type et taille vérifiés des deux côtés, métadonnées supprimées, rien n’est stocké.', 'Inputs: type and size checked on both sides, metadata stripped, nothing stored.')}</li>
@@ -98,7 +105,7 @@ export default function Live() {
             <li>{t('Sortie à schéma strict : seules les règles du catalogue sont acceptées, aucune disposition possible, décision humaine toujours requise.', 'Strict-schema output: only catalogue rules are accepted, no disposition field exists, a human decision is always required.')}</li>
             <li>{t('Limites : 5 analyses par heure et par visiteur, plafond quotidien, plafond de dépense sur la clé, interrupteur d’arrêt.', 'Limits: 5 analyses per hour per visitor, daily cap, spend cap on the key, kill switch.')}</li></ul>
           <h3 style={{ marginTop: 16 }}>{t('Ce qui est réel, ce qui est rejoué', 'What is live, what is replayed')}</h3>
-          <ul className="plain"><li><b>{t('Réel', 'Live')}</b> : {t('cet onglet (analyse d’une photo quelconque) et le bouton « Relancer en direct » du triage.', 'this tab (any uploaded photo) and the "Re-run live" button in Triage.')}</li>
+          <ul className="plain"><li><b>{t('Réel', 'Live')}</b> : {t('cet écran (photo quelconque) et le bouton « Relancer en direct » des dossiers NCR.', 'this screen (any uploaded photo) and the "Re-run live" button in NCR files.')}</li>
             <li><b>{t('Rejoué', 'Replayed')}</b> : {t('le banc d’essai de 40 cas (résultats mesurés, étiquettes brouillon), la couche succès (données simulées).', 'the 40-case bench (measured results, draft labels) and the success layer (simulated data).')}</li></ul>
         </section>
       </div>

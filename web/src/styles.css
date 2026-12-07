@@ -154,3 +154,27 @@ table.rules{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:1
 .rulelist li{margin:3px 0;font-size:13px}
 
 table.rules td:nth-child(2){min-width:120px}table.rules .gk{white-space:normal;display:inline-block;line-height:1.25}
+
+/* legacy client tool look: plain, sober, utilitarian */
+.legacy{--bg:#f2f3f5}
+.legacy,.legacy *{font-family:Arial,Helvetica,sans-serif!important}
+.legacy .mono,.legacy .mono *{font-family:"Courier New",monospace!important}
+.legacy{background:#f2f3f5}
+.legacy .top{background:#1f3a5f;color:#fff;border-bottom:0;padding:8px 18px}
+.legacy .top .brand,.legacy .top .brand small,.legacy .egress{color:#fff}.legacy .brand i{background:#fff}
+.legacy .top .nav{background:transparent;padding:0;border-radius:0}
+.legacy .nav button{border-radius:0;color:#cfd8e6;padding:7px 14px;border:1px solid transparent}
+.legacy .nav button[aria-selected=true]{background:#fff;color:#1f3a5f}
+.legacy .seg{background:rgba(255,255,255,.12);border-radius:0}.legacy .seg button{border-radius:0;color:#fff}.legacy .seg button[aria-pressed=true]{background:#fff;color:#1f3a5f}
+.legacy .banner{background:#fff6d6;border:1px solid #e3d08a;border-radius:0;color:#4a3d00}.legacy .banner b{background:#7a6500;border-radius:0}
+.legacy h1{font-size:22px!important;font-weight:700;letter-spacing:0;color:#14233a}
+.legacy .lede{font-size:13.5px}
+.legacy .card{border-radius:2px;box-shadow:none;border:1px solid #c9ced6;background:#fff}
+.legacy h3{text-transform:none;letter-spacing:0;font-size:13px;font-weight:700;color:#14233a}
+.legacy .livebtn{border-radius:2px;background:#1f3a5f;color:#fff;border-color:#1f3a5f}.legacy .livebtn:hover:not(:disabled){background:#2a4d7e}
+.legacy .drop{border-radius:2px;background:#fafbfc}.legacy .drop img,.legacy .ref img{border-radius:0}.legacy .ref,.legacy .chips button,.legacy .tie button,.legacy .human,.legacy .verdict{border-radius:2px}
+.legacy .chips button[aria-pressed=true]{background:#1f3a5f}
+.legacy .tag{border-radius:2px}
+.lens .lensbtn{display:none}.legacy .nav .lensbtn{margin-left:10px;border:1px dashed rgba(255,255,255,.45);color:#fff}
+.nav.sub{margin:10px 0 0;display:flex;gap:4px;background:transparent}
+.arch{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:8px 0 10px}.arch span{border:1px solid #c9ced6;padding:10px 12px;font-size:12.5px;background:#fafbfc;flex:1 1 180px}.arch i{align-self:center;font-style:normal;color:#888}.arch em{flex-basis:100%;font-size:12px;color:var(--ink2,#555);font-style:normal}
