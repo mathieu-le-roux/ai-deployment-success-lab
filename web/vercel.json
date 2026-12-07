@@ -1,0 +1,1 @@
+{ "functions": { "api/ncr.js": { "maxDuration": 60 } }, "buildCommand": "npm run build", "outputDirectory": "dist" }

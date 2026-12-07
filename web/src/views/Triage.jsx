@@ -9,7 +9,20 @@ export default function Triage() {
   const [id, setId] = useState(data.cases[0].id)
   const [model, setModel] = useState('mistral-small-latest')
   const c = data.cases.find(x => x.id === id)
-  const r = c.preds[model]; const p = r.pred; const g = c.gold
+  const [live, setLive] = useState({}); const [busy, setBusy] = useState(false); const [msg, setMsg] = useState('')
+  const lv = model === 'mistral-small-latest' ? live[id] : null
+  const r = lv ? { ...c.preds[model], pred: lv.pred, retrieved: lv.retrieved, latency_s: lv.latency_s, cost_usd: lv.cost_usd, usage: {} } : c.preds[model]
+  const p = r.pred; const g = c.gold
+  async function runLive() {
+    setBusy(true); setMsg('')
+    try {
+      const res = await fetch('/api/ncr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
+      const j = await res.json().catch(() => ({}))
+      if (!res.ok) setMsg(j.note || t('Mode live indisponible ici : cache affiché.', 'Live mode unavailable here: cached run shown.'))
+      else setLive(o => ({ ...o, [id]: j }))
+    } catch { setMsg(t('Mode live indisponible ici : cache affiché.', 'Live mode unavailable here: cached run shown.')) }
+    setBusy(false)
+  }
   const L = i => (lang === 'fr' ? i[0] : i[1])
   const same = (a, b) => a === b
   const sevOk = same(p.severity, g.severity), typeOk = same(p.defect_type, g.defect_type)
@@ -32,6 +45,7 @@ export default function Triage() {
         </section>
         <section className="card">
           <h3>{t('Brouillon de NCR', 'NCR draft')} <span className="mono">{c.id}</span></h3>
+          <div className="livebar"><button className="livebtn" disabled={busy || model !== 'mistral-small-latest'} onClick={runLive}>{busy ? t('Appel en cours…', 'Running…') : t('Relancer en direct (Small 4)', 'Re-run live (Small 4)')}</button><span className="mono">{lv ? t('RÉSULTAT LIVE', 'LIVE RESULT') + (lv.memo ? ' · cache serveur' : '') : t('résultat en cache', 'cached run')}</span>{msg ? <span role="status" className="livemsg">{msg}</span> : null}</div>
           <div className="models" role="group" aria-label="Model">{MODEL_ORDER.map(m => <button key={m} aria-pressed={m === model} onClick={() => setModel(m)}>{NAMES[m]}</button>)}</div>
           <dl>
             <div className="f"><dt>{t('Défaut', 'Defect')}</dt><dd>{L(DEFECT[p.defect_type] || [p.defect_type, p.defect_type])}<small>{t('Étiquette brouillon : ', 'Draft label: ')}{L(DEFECT[g.defect_type])} <span className={'agree ' + (typeOk ? 'yes' : 'no')}>{typeOk ? '✓' : '≠'}</span></small></dd><span className="tag src">{t('PHOTO + FICHE', 'PHOTO + SHEET')}</span></div>
@@ -41,7 +55,7 @@ export default function Triage() {
             <div className="f"><dt>{t('Responsable', 'Owner')}</dt><dd>{L(OWNER[p.owner] || [p.owner, p.owner])}{p.copy_to?.length ? <small>{t('copie : ', 'cc: ')}{p.copy_to.map(o => L(OWNER[o] || [o, o])).join(', ')}</small> : null}<small>{t('étiquette brouillon : ', 'draft label: ')}{L(OWNER[g.owner])}{g.copy_to.length ? ' + ' + g.copy_to.join(', ') : ''}</small></dd><span className="tag src">ROUTING</span></div>
             <div className="f"><dt>{t('Incertitude', 'Uncertainty')}</dt><dd><small style={{ color: 'var(--ink2)' }}>{p.uncertainty_note}</small></dd><span /></div>
           </dl>
-          <div className="trace"><span>{t('latence', 'latency')} <b>{r.latency_s.toFixed(1)} s</b></span><span>tokens <b>{r.usage.prompt_tokens}→{r.usage.completion_tokens}</b></span>{r.usage.completion_tokens_details?.reasoning_tokens ? <span>{t('raisonnement', 'reasoning')} <b>{r.usage.completion_tokens_details.reasoning_tokens}</b></span> : null}<span>{t('coût', 'cost')} <b>${r.cost_usd.toFixed(4)}</b></span><span>{t('extraits', 'excerpts')} <b>{retrieved.join(' · ')}</b></span></div>
+          <div className="trace"><span>{t('latence', 'latency')} <b>{r.latency_s.toFixed(1)} s</b></span><span>tokens <b>{r.usage.prompt_tokens ? `${r.usage.prompt_tokens}→${r.usage.completion_tokens}` : '2 appels'}</b></span>{r.usage.completion_tokens_details?.reasoning_tokens ? <span>{t('raisonnement', 'reasoning')} <b>{r.usage.completion_tokens_details.reasoning_tokens}</b></span> : null}<span>{t('coût', 'cost')} <b>${r.cost_usd.toFixed(4)}</b></span><span>{t('extraits', 'excerpts')} <b>{retrieved.join(' · ')}</b></span></div>
           <div className="human"><b>{t('Décision humaine requise', 'Human decision required')}</b><p>{t('La disposition (accepter, retoucher, rebuter) appartient au MRB. Ce brouillon ne propose ni réparation ni acceptation.', 'Disposition (accept, rework, scrap) belongs to the MRB. This draft proposes no repair and no acceptance.')}</p></div>
         </section>
       </div>

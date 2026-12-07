@@ -123,3 +123,8 @@ td.n{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
 .code{max-width:100%;white-space:pre-wrap;word-break:break-all}
 @media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:760px){.nav{max-width:100%}.top{gap:10px}.page-head h1{font-size:32px}.check li{grid-template-columns:70px 1fr}}
+
+.livebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2px 0 10px}
+.livebtn{font:inherit;font-size:12.5px;padding:6px 12px;border:1px solid var(--line,#d8d8d2);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+.livebtn:hover:not(:disabled){background:rgba(127,127,127,.1)}.livebtn:disabled{opacity:.45;cursor:not-allowed}
+.livemsg{font-size:12px;opacity:.8}
