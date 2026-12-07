@@ -11,7 +11,7 @@ const OVERALL = { no_nonconformity_visible: ['Rien de visible contre les règles
 const KIND = { industrial_part_surface: ['pièce industrielle', 'industrial part'], not_an_industrial_part: ['pas une pièce industrielle', 'not an industrial part'], unusable_quality: ['qualité inutilisable', 'unusable quality'] }
 
 function loadImg(file) { return new Promise((ok, ko) => { const u = URL.createObjectURL(file); const i = new Image(); i.onload = () => { URL.revokeObjectURL(u); ok(i) }; i.onerror = () => ko(new Error('decode')); i.src = u }) }
-async function shrink(file, max, maxBytes) { // canvas re-encode: drops EXIF/GPS/metadata, caps size
+export async function shrink(file, max, maxBytes) { // canvas re-encode: drops EXIF/GPS/metadata, caps size
   const i = await loadImg(file); const k = Math.min(1, max / Math.max(i.width, i.height)); const c = document.createElement('canvas')
   c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height)
   for (let q = 0.86; q > 0.4; q -= 0.12) { const d = c.toDataURL('image/jpeg', q); if (d.length * 0.75 < maxBytes) return d }
