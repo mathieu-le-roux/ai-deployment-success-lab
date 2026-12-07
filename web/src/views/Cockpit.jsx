@@ -24,7 +24,7 @@ function AdoptionChart({ weeks, t }) {
 }
 
 export default function Cockpit() {
-  const { data, t, lang } = useApp()
+  const { data, t, lang , tr } = useApp()
   const S = data.success, A = S.adoption, H = S.health, nowW = A.now
   const L = o => (lang === 'fr' ? o.fr : o.en)
   const bandCol = { amber: 'var(--warn)', green: 'var(--ok)', red: 'var(--crit)' }[H.band]
@@ -74,10 +74,10 @@ export default function Cockpit() {
         </section>
       </div>
       <section className="card" style={{ marginTop: 16 }}>
-        <h3>{t('Télémétrie limitée : ce qui sort du site', 'Limited telemetry: what leaves the site')}<span className="tag">{A.telemetry.mode}</span></h3>
+        <h3>{t('Télémétrie limitée : ce qui sort du site', 'Limited telemetry: what leaves the site')}<span className="tag">{tr(A.telemetry.mode)}</span></h3>
         <div className="grid two" style={{ gridTemplateColumns: '1fr 1fr' }}>
-          <div><b className="mini ok">{t('Liste blanche', 'Allow-list')}</b><ul className="plain">{A.telemetry.allowlist.map(x => <li key={x}>{x}</li>)}</ul></div>
-          <div><b className="mini no">{t('Jamais', 'Never')}</b><ul className="plain">{A.telemetry.never.map(x => <li key={x}>{x}</li>)}</ul>
+          <div><b className="mini ok">{t('Liste blanche', 'Allow-list')}</b><ul className="plain">{A.telemetry.allowlist.map(x => <li key={x}>{tr(x)}</li>)}</ul></div>
+          <div><b className="mini no">{t('Jamais', 'Never')}</b><ul className="plain">{A.telemetry.never.map(x => <li key={x}>{tr(x)}</li>)}</ul>
             <p className="note">{t('Dernier lot : ' + A.telemetry.last_bundle + '. Prochain attendu : ' + A.telemetry.next_expected + '. Le client relit le lot avant de le sortir.', 'Last bundle: ' + A.telemetry.last_bundle + '. Next expected: ' + A.telemetry.next_expected + '. The customer reads the bundle before carrying it out.')}</p></div>
         </div>
       </section>

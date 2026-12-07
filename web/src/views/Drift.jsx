@@ -2,7 +2,7 @@ import { useApp } from '../ctx.js'
 import { Stat } from '../ui.jsx'
 const GATE = { critical_recall_not_below: ['Rappel critique ≥ version en place', 'Critical recall ≥ incumbent'], severity_loss_max_2pts: ['Gravité : perte ≤ 2 pts', 'Severity: loss ≤ 2 pts'], no_under_escalation: ['Aucune copie bureau d\u2019études manquée', 'No missed structures copy'], citations_valid_95: ['Citations valides ≥ 95 %', 'Valid citations ≥ 95%'], p95_latency_max_30s: ['Latence p95 ≤ 30 s', 'Latency p95 ≤ 30 s'], accreditation_window_booked: ['Fenêtre d\u2019homologation réservée', 'Accreditation window booked'] }
 export default function Drift() {
-  const { data, t, lang } = useApp()
+  const { data, t, lang , tr } = useApp()
   const D = data.success.drift, U = data.success.update
   const L = o => (lang === 'fr' ? o.fr : o.en)
   const det = s => lang === 'fr' ? s.replace('missed structures copies', 'copies BE manquées').replace('invalid', 'invalides').replace('not booked: customer security side', 'non réservée : côté sécurité client') : s
@@ -38,7 +38,7 @@ export default function Drift() {
         <div className="scroll"><table><thead><tr><th>{t('Candidat', 'Candidate')}</th>{U.candidates[0].gates.map(g => <th key={g.id}>{GATE[g.id][lang === 'fr' ? 0 : 1]}</th>)}<th>{t('Gravité mieux / pire', 'Severity better / worse')}</th><th>{t('Décision', 'Call')}</th></tr></thead>
           <tbody>{U.candidates.map(c => <tr key={c.model}><td><b>{c.name}</b></td>{c.gates.map(g => <td key={g.id}><span className={'gk ' + (g.ok ? 'ok' : 'no')} title={g.detail}>{g.ok ? '✓' : '✕'}</span><div className="note mono" style={{ margin: '2px 0 0', fontSize: 10.5 }}>{det(g.detail)}</div></td>)}<td className="n">+{c.sev_improved} / −{c.sev_regressed}</td>
             <td><span className={'verdict ' + (c.decision === 'NO_GO' ? 'NO_GO' : 'GO_WITH_GUARDRAILS')}>{c.decision === 'NO_GO' ? 'NO GO' : t('→ RECETTE CLIENT', '→ CUSTOMER ACCEPTANCE')}</span></td></tr>)}</tbody></table></div>
-        <p className="note">{U.rule} {U.caveat}</p>
+        <p className="note">{tr(U.rule)} {tr(U.caveat)}</p>
       </section>
     </main>
   )

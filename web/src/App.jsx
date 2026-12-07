@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { DEFECT, SEV, OWNER, BASIS } from './i18n.js'
+import { tr as trFn, DEFECT, SEV, OWNER, BASIS } from './i18n.js'
 import Triage from './views/Triage.jsx'
 import Bench from './views/Bench.jsx'
 import Cockpit from './views/Cockpit.jsx'
@@ -23,14 +23,14 @@ const VIEWS = [
 ]
 
 export default function App() {
-  const [lang, setLang] = useState('fr')
+  const [lang, setLang] = useState(() => (new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'fr'))
   const [mode, setMode] = useState('api')
   const [view, setView] = useState(() => location.hash.slice(1) || 'cockpit')
   const [data, setData] = useState(null)
   useEffect(() => { Promise.all([fetch('data/cases.json').then(r => r.json()), fetch('data/metrics.json').then(r => r.json()), fetch('data/success.json').then(r => r.json())]).then(([c, m, s]) => setData({ cases: c.cases, metrics: m.models, success: s, labelStatus: c.label_status })) }, [])
   useEffect(() => { location.hash = view }, [view])
   const t = (fr, en) => (lang === 'fr' ? fr : en)
-  const ctx = useMemo(() => ({ lang, t, mode, data, DEFECT, SEV, OWNER, BASIS }), [lang, mode, data])
+  const ctx = useMemo(() => ({ lang, t, tr: x => trFn(x, lang), setView, mode, data, DEFECT, SEV, OWNER, BASIS }), [lang, mode, data])
   const m = MODES.find(x => x.id === mode)
   return (
     <Ctx.Provider value={ctx}>

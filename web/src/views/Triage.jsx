@@ -5,7 +5,7 @@ const MODEL_ORDER = ['mistral-small-latest', 'mistral-large-latest', 'ministral-
 const NAMES = { 'mistral-small-latest': 'Small 4', 'mistral-large-latest': 'Large 4', 'ministral-14b-latest': 'Ministral 14B', 'deepseek-v4-1-flash-1017': 'DeepSeek V4.1 Flash', 'zai-glm-5-3-flash': 'GLM 5.3 Flash' }
 
 export default function Triage() {
-  const { data, t, lang, DEFECT, SEV, OWNER, BASIS } = useApp()
+  const { data, t, lang, setView, DEFECT, SEV, OWNER, BASIS } = useApp()
   const [id, setId] = useState(data.cases[0].id)
   const [model, setModel] = useState('mistral-small-latest')
   const c = data.cases.find(x => x.id === id)
@@ -56,6 +56,13 @@ export default function Triage() {
             <div className="f"><dt>{t('Incertitude', 'Uncertainty')}</dt><dd><small style={{ color: 'var(--ink2)' }}>{p.uncertainty_note}</small></dd><span /></div>
           </dl>
           <div className="trace"><span>{t('latence', 'latency')} <b>{r.latency_s.toFixed(1)} s</b></span><span>tokens <b>{r.usage.prompt_tokens ? `${r.usage.prompt_tokens}→${r.usage.completion_tokens}` : '2 appels'}</b></span>{r.usage.completion_tokens_details?.reasoning_tokens ? <span>{t('raisonnement', 'reasoning')} <b>{r.usage.completion_tokens_details.reasoning_tokens}</b></span> : null}<span>{t('coût', 'cost')} <b>${r.cost_usd.toFixed(4)}</b></span><span>{t('extraits', 'excerpts')} <b>{retrieved.join(' · ')}</b></span></div>
+          <div className="tie"><b>{t('Dans la couche succès', 'In the success layer')}</b>
+            <ul>
+              {model === 'mistral-small-latest' && p.copy_to?.includes('BE-STRUCT') && !g.copy_to.includes('BE-STRUCT') ? <li>{t('Copie inutile au bureau d\u2019études : alimente le signal « bruit » des verbatims.', 'Needless structures-office copy: feeds the "noise" signal in the customer verbatims.')} <button onClick={() => setView('qbr')}>{t('Voix du client', 'Voice of customer')}</button></li> : null}
+              {g.severity === 'critical' ? <li>{t('Cas critique : compte dans le rappel critique (8 cas) qui bloque toute mise à jour.', 'Critical case: counts in critical recall (8 cases), the gate that blocks any model update.')} <button onClick={() => setView('drift')}>{t('Mise à jour', 'Update gate')}</button></li> : null}
+              {g.severity !== 'critical' && !(model === 'mistral-small-latest' && p.copy_to?.includes('BE-STRUCT') && !g.copy_to.includes('BE-STRUCT')) ? <li>{t('Ce cas fait partie des 40 rejoués à chaque changement de modèle.', 'This case is one of the 40 replayed at every model change.')} <button onClick={() => setView('bench')}>{t('Banc d\u2019essai', 'Eval bench')}</button></li> : null}
+              <li>{p.needs_human_decision !== false ? t('Chaque brouillon accepté, modifié ou rejeté devient un compteur de la télémétrie limitée (jamais le contenu).', 'Each accepted, edited or rejected draft becomes one counter in the limited telemetry (never the content).') : null} <button onClick={() => setView('cockpit')}>{t('Cockpit', 'Cockpit')}</button></li>
+            </ul></div>
           <div className="human"><b>{t('Décision humaine requise', 'Human decision required')}</b><p>{t('La disposition (accepter, retoucher, rebuter) appartient au MRB. Ce brouillon ne propose ni réparation ni acceptation.', 'Disposition (accept, rework, scrap) belongs to the MRB. This draft proposes no repair and no acceptance.')}</p></div>
         </section>
       </div>
