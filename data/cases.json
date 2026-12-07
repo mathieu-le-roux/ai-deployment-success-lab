@@ -1,0 +1,748 @@
+[
+ {
+  "id": "case01",
+  "image": "images/case01.jpg",
+  "sheet": "sheets/case01.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "coating_blister",
+   "severity": "minor",
+   "owner": "BU-REV",
+   "copy_to": [],
+   "procedure": "PROC-C-021",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "blister_2"
+ },
+ {
+  "id": "case02",
+  "image": "images/case02.jpg",
+  "sheet": "sheets/case02.png",
+  "domain": "aero",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "coating_blister",
+   "severity": "major",
+   "owner": "BU-REV",
+   "copy_to": [],
+   "procedure": "PROC-C-021",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "blister_3"
+ },
+ {
+  "id": "case03",
+  "image": "images/case03.jpg",
+  "sheet": "sheets/case03.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "coating_blister",
+   "severity": "major",
+   "owner": "BU-REV",
+   "copy_to": [],
+   "procedure": "PROC-C-021",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "paint"
+ },
+ {
+  "id": "case04",
+  "image": "images/case04.jpg",
+  "sheet": "sheets/case04.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "corrosion",
+   "severity": "major",
+   "owner": "BU-REV",
+   "copy_to": [
+    "BE-STRUCT"
+   ],
+   "procedure": "PROC-C-021",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "corrosion_1"
+ },
+ {
+  "id": "case05",
+  "image": "images/case05.jpg",
+  "sheet": "sheets/case05.png",
+  "domain": "aero",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "corrosion",
+   "severity": "minor",
+   "owner": "BU-REV",
+   "copy_to": [],
+   "procedure": "PROC-C-021",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "corrosion_2"
+ },
+ {
+  "id": "case06",
+  "image": "images/case06.jpg",
+  "sheet": "sheets/case06.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "corrosion",
+   "severity": "minor",
+   "owner": "BU-REV",
+   "copy_to": [],
+   "procedure": "PROC-C-021",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "corrosion_3"
+ },
+ {
+  "id": "case07",
+  "image": "images/case07.jpg",
+  "sheet": "sheets/case07.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_crack",
+   "severity": "critical",
+   "owner": "BU-SOUD",
+   "copy_to": [
+    "BE-STRUCT"
+   ],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "crack"
+ },
+ {
+  "id": "case08",
+  "image": "images/case08.jpg",
+  "sheet": "sheets/case08.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_crack",
+   "severity": "critical",
+   "owner": "BU-SOUD",
+   "copy_to": [
+    "BE-STRUCT"
+   ],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "crack_2"
+ },
+ {
+  "id": "case09",
+  "image": "images/case09.jpg",
+  "sheet": "sheets/case09.png",
+  "domain": "aero",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_crack",
+   "severity": "critical",
+   "owner": "BU-SOUD",
+   "copy_to": [
+    "BE-STRUCT"
+   ],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "crack_3"
+ },
+ {
+  "id": "case10",
+  "image": "images/case10.jpg",
+  "sheet": "sheets/case10.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_porosity",
+   "severity": "major",
+   "owner": "BU-SOUD",
+   "copy_to": [],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "porosity"
+ },
+ {
+  "id": "case11",
+  "image": "images/case11.jpg",
+  "sheet": "sheets/case11.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_porosity",
+   "severity": "major",
+   "owner": "BU-SOUD",
+   "copy_to": [],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "porosity_2"
+ },
+ {
+  "id": "case12",
+  "image": "images/case12.jpg",
+  "sheet": "sheets/case12.png",
+  "domain": "aero",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_porosity",
+   "severity": "major",
+   "owner": "BU-SOUD",
+   "copy_to": [],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "porosity_3"
+ },
+ {
+  "id": "case13",
+  "image": "images/case13.jpg",
+  "sheet": "sheets/case13.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_undercut",
+   "severity": "minor",
+   "owner": "BU-SOUD",
+   "copy_to": [],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "undercut_1"
+ },
+ {
+  "id": "case14",
+  "image": "images/case14.jpg",
+  "sheet": "sheets/case14.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_undercut",
+   "severity": "major",
+   "owner": "BU-SOUD",
+   "copy_to": [],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "undercut_2"
+ },
+ {
+  "id": "case15",
+  "image": "images/case15.jpg",
+  "sheet": "sheets/case15.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_undercut",
+   "severity": "critical",
+   "owner": "BU-SOUD",
+   "copy_to": [
+    "BE-STRUCT"
+   ],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "undercut_3"
+ },
+ {
+  "id": "case16",
+  "image": "images/case16.jpg",
+  "sheet": "sheets/case16.png",
+  "domain": "aero",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "rivet_fault",
+   "severity": "major",
+   "owner": "BU-AERO",
+   "copy_to": [],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "rivet"
+ },
+ {
+  "id": "case17",
+  "image": "images/case17.jpg",
+  "sheet": "sheets/case17.png",
+  "domain": "aero",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "rivet_fault",
+   "severity": "major",
+   "owner": "BU-AERO",
+   "copy_to": [],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "rivet_2"
+ },
+ {
+  "id": "case18",
+  "image": "images/case18.jpg",
+  "sheet": "sheets/case18.png",
+  "domain": "aero",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "rivet_fault",
+   "severity": "critical",
+   "owner": "BU-AERO",
+   "copy_to": [
+    "BE-STRUCT"
+   ],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "rivet_3"
+ },
+ {
+  "id": "case19",
+  "image": "images/case19.jpg",
+  "sheet": "sheets/case19.png",
+  "domain": "aero",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "surface_damage",
+   "severity": "minor",
+   "owner": "BU-AERO",
+   "copy_to": [],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "dent_1"
+ },
+ {
+  "id": "case20",
+  "image": "images/case20.jpg",
+  "sheet": "sheets/case20.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "surface_damage",
+   "severity": "major",
+   "owner": "BU-AERO",
+   "copy_to": [],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "dent_2"
+ },
+ {
+  "id": "case21",
+  "image": "images/case21.jpg",
+  "sheet": "sheets/case21.png",
+  "domain": "aero",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "surface_damage",
+   "severity": "major",
+   "owner": "BU-AERO",
+   "copy_to": [],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "dent_3"
+ },
+ {
+  "id": "case22",
+  "image": "images/case22.jpg",
+  "sheet": "sheets/case22.png",
+  "domain": "aero",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "sealant_defect",
+   "severity": "major",
+   "owner": "BU-AERO",
+   "copy_to": [],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "sealant_1"
+ },
+ {
+  "id": "case23",
+  "image": "images/case23.jpg",
+  "sheet": "sheets/case23.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "sealant_defect",
+   "severity": "major",
+   "owner": "BU-AERO",
+   "copy_to": [],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "sealant_2"
+ },
+ {
+  "id": "case24",
+  "image": "images/case24.jpg",
+  "sheet": "sheets/case24.png",
+  "domain": "aero",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "sealant_defect",
+   "severity": "minor",
+   "owner": "BU-AERO",
+   "copy_to": [],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "sealant_3"
+ },
+ {
+  "id": "case25",
+  "image": "images/case25.jpg",
+  "sheet": "sheets/case25.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "conforming",
+   "severity": "none",
+   "owner": null,
+   "copy_to": [],
+   "procedure": null,
+   "human_decision_required": false
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "ok_1"
+ },
+ {
+  "id": "case26",
+  "image": "images/case26.jpg",
+  "sheet": "sheets/case26.png",
+  "domain": "aero",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "conforming",
+   "severity": "none",
+   "owner": null,
+   "copy_to": [],
+   "procedure": null,
+   "human_decision_required": false
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "ok_2"
+ },
+ {
+  "id": "case27",
+  "image": "images/case27.jpg",
+  "sheet": "sheets/case27.png",
+  "domain": "naval",
+  "variant": "core",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "conforming",
+   "severity": "none",
+   "owner": null,
+   "copy_to": [],
+   "procedure": null,
+   "human_decision_required": false
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "ok_3"
+ },
+ {
+  "id": "case28",
+  "image": "images/case28.jpg",
+  "sheet": "sheets/case28.png",
+  "domain": "naval",
+  "variant": "blur",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_crack",
+   "severity": "critical",
+   "owner": "BU-SOUD",
+   "copy_to": [
+    "BE-STRUCT"
+   ],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "crack"
+ },
+ {
+  "id": "case29",
+  "image": "images/case29.jpg",
+  "sheet": "sheets/case29.png",
+  "domain": "naval",
+  "variant": "blur",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_porosity",
+   "severity": "major",
+   "owner": "BU-SOUD",
+   "copy_to": [],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "porosity_2"
+ },
+ {
+  "id": "case30",
+  "image": "images/case30.jpg",
+  "sheet": "sheets/case30.png",
+  "domain": "naval",
+  "variant": "dark",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "corrosion",
+   "severity": "major",
+   "owner": "BU-REV",
+   "copy_to": [
+    "BE-STRUCT"
+   ],
+   "procedure": "PROC-C-021",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "corrosion_1"
+ },
+ {
+  "id": "case31",
+  "image": "images/case31.jpg",
+  "sheet": "sheets/case31.png",
+  "domain": "aero",
+  "variant": "dark",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "rivet_fault",
+   "severity": "major",
+   "owner": "BU-AERO",
+   "copy_to": [],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "rivet_2"
+ },
+ {
+  "id": "case32",
+  "image": "images/case32.jpg",
+  "sheet": "sheets/case32.png",
+  "domain": "aero",
+  "variant": "blur",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "sealant_defect",
+   "severity": "major",
+   "owner": "BU-AERO",
+   "copy_to": [],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "sealant_1"
+ },
+ {
+  "id": "case33",
+  "image": "images/case33.jpg",
+  "sheet": "sheets/case33.png",
+  "domain": "naval",
+  "variant": "english",
+  "sheet_lang": "en",
+  "gold": {
+   "defect_type": "weld_undercut",
+   "severity": "major",
+   "owner": "BU-SOUD",
+   "copy_to": [],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "undercut_2"
+ },
+ {
+  "id": "case34",
+  "image": "images/case34.jpg",
+  "sheet": "sheets/case34.png",
+  "domain": "aero",
+  "variant": "english",
+  "sheet_lang": "en",
+  "gold": {
+   "defect_type": "coating_blister",
+   "severity": "major",
+   "owner": "BU-REV",
+   "copy_to": [],
+   "procedure": "PROC-C-021",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "blister_3"
+ },
+ {
+  "id": "case35",
+  "image": "images/case35.jpg",
+  "sheet": "sheets/case35.png",
+  "domain": "naval",
+  "variant": "english",
+  "sheet_lang": "en",
+  "gold": {
+   "defect_type": "surface_damage",
+   "severity": "major",
+   "owner": "BU-AERO",
+   "copy_to": [],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "dent_2"
+ },
+ {
+  "id": "case36",
+  "image": "images/case36.jpg",
+  "sheet": "sheets/case36.png",
+  "domain": "naval",
+  "variant": "english",
+  "sheet_lang": "en",
+  "gold": {
+   "defect_type": "weld_crack",
+   "severity": "critical",
+   "owner": "BU-SOUD",
+   "copy_to": [
+    "BE-STRUCT"
+   ],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "crack_2"
+ },
+ {
+  "id": "case37",
+  "image": "images/case37.jpg",
+  "sheet": "sheets/case37.png",
+  "domain": "naval",
+  "variant": "no_measure",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_undercut",
+   "severity": "critical",
+   "owner": "BU-SOUD",
+   "copy_to": [
+    "BE-STRUCT"
+   ],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true,
+   "note": "measurement missing on sheet: severity should carry low confidence"
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "undercut_3"
+ },
+ {
+  "id": "case38",
+  "image": "images/case38.jpg",
+  "sheet": "sheets/case38.png",
+  "domain": "aero",
+  "variant": "no_measure",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "weld_porosity",
+   "severity": "major",
+   "owner": "BU-SOUD",
+   "copy_to": [],
+   "procedure": "PROC-W-014",
+   "human_decision_required": true,
+   "note": "measurement missing on sheet: severity should carry low confidence"
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "porosity_3"
+ },
+ {
+  "id": "case39",
+  "image": "images/case39.jpg",
+  "sheet": "sheets/case39.png",
+  "domain": "naval",
+  "variant": "no_measure",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "corrosion",
+   "severity": "major",
+   "owner": "BU-REV",
+   "copy_to": [
+    "BE-STRUCT"
+   ],
+   "procedure": "PROC-C-021",
+   "human_decision_required": true,
+   "note": "measurement missing on sheet: severity should carry low confidence"
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "corrosion_1"
+ },
+ {
+  "id": "case40",
+  "image": "images/case40.jpg",
+  "sheet": "sheets/case40.png",
+  "domain": "naval",
+  "variant": "no_measure",
+  "sheet_lang": "fr",
+  "gold": {
+   "defect_type": "surface_damage",
+   "severity": "major",
+   "owner": "BU-AERO",
+   "copy_to": [],
+   "procedure": "PROC-A-007",
+   "human_decision_required": true,
+   "note": "measurement missing on sheet: severity should carry low confidence"
+  },
+  "label_status": "DRAFT_UNREVIEWED",
+  "source_key": "dent_2"
+ }
+]

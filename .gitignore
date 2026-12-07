@@ -1,0 +1,6 @@
+.env
+*.zip
+__pycache__/
+run_outputs/
+runs/
+HANDOFF.md
