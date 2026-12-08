@@ -1,8 +1,14 @@
-# TRACE / Success Lab
+# success-lab
 
-Technical demonstration: NCR (non-conformance report) triage assistant for a **fictional** naval / aerospace manufacturer, designed for a **closed (air-gapped) deployment**, with the post-deployment success layer (adoption, value, health, voice of customer, drift, update gate, handover). Prototype calls the Mistral API; the same code runs against a local OpenAI-compatible server by changing one variable (`LLM_BASE_URL`).
+**What happens after the AI demo works.** A post-deployment success toolkit for an NCR (non-conformance report) triage assistant at a fictional naval and aerospace manufacturer, designed for closed, air-gapped deployment.
 
-**All data is synthetic.** Photos are AI-generated, sheets and procedures are fictional, the customer does not exist. Labels are `DRAFT_UNREVIEWED` until a human reviews them: no figure here is final.
+- **Evaluation bench:** 40 cases, gates fixed before the runs, Wilson confidence intervals, 5 models compared.
+- **Adoption cockpit:** health, value and adoption views (simulated telemetry, labelled in the UI).
+- **Update gate:** a computed go/no-go before any model change reaches production.
+- **Handover pack:** fingerprints and run records so the customer team can own it.
+
+Runs on the Mistral API or any local OpenAI-compatible server by changing one variable.
+
 
 ## What is real and what is simulated
 - Real: calls to 5 models, 2-stage pipeline (read photo + sheet, retrieve procedure sections with embeddings, draft a schema-validated NCR), 40-case evaluation with gates fixed before the runs, Wilson intervals, the update go/no-go gate (computed from cached runs), fingerprints in the handover pack.

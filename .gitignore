@@ -4,3 +4,6 @@ __pycache__/
 run_outputs/
 runs/
 HANDOFF.md
+
+node_modules/
+web/node_modules/
