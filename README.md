@@ -11,9 +11,13 @@ Runs on the Mistral API or any local OpenAI-compatible server by changing one va
 
 **This is a demo, not a product.** It shows how I would run an AI deployment after go-live.
 
+> **Fictional scenario.** I do not work in manufacturing. I imagined this use case (non-conformance triage at a made-up naval and aerospace plant) to test Mistral models and APIs end to end. The customer, the photos, the procedures and the telemetry are invented or simulated.
+
 **Skills demonstrated:** wiring LLM APIs (vision and embeddings), RAG over procedures, schema-validated outputs, a 5-model benchmark with confidence intervals, an update go/no-go gate, swapping to a local OpenAI-compatible server with one variable, and a customer handover pack.
 
 **All data is synthetic.** Photos are AI-generated, procedures and the customer are fictional, and simulated parts are labelled.
+
+**How this differs from my other projects:** this repo is about what happens *after* go-live (evaluation gates, adoption, updates, handover). A sibling project on the same fictional domain, to be published later, focuses on the *front end* of triage (OCR, voice and vision on the shop floor). [voice-of-customer-pipeline](https://github.com/mathieu-le-roux/voice-of-customer-pipeline) is a separate topic.
 
 
 ## Screenshots
