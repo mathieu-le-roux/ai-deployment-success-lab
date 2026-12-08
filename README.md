@@ -16,6 +16,12 @@ Runs on the Mistral API or any local OpenAI-compatible server by changing one va
 **All data is synthetic.** Photos are AI-generated, procedures and the customer are fictional, and simulated parts are labelled.
 
 
+## Screenshots
+
+![Visual inspection station: guided demo landing page](docs/screenshot-inspection-station.png)
+
+![Adoption cockpit: success lens on simulated telemetry](docs/screenshot-adoption-cockpit.png)
+
 ## What is real and what is simulated
 - Real: calls to 5 models, 2-stage pipeline (read photo + sheet, retrieve procedure sections with embeddings, draft a schema-validated NCR), 40-case evaluation with gates fixed before the runs, Wilson intervals, the update go/no-go gate (computed from cached runs), fingerprints in the handover pack.
 - Simulated (seeded, labelled in the UI): adoption telemetry, time study, health inputs, verbatims, drift months.
