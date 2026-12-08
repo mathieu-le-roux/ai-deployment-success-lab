@@ -22,9 +22,31 @@ Runs on the Mistral API or any local OpenAI-compatible server by changing one va
 
 ## Screenshots
 
-![Visual inspection station: guided demo landing page](docs/screenshot-inspection-station.png)
+All screens come from the running app. The data is synthetic and the app says so on every page.
 
-![Adoption cockpit: success lens on simulated telemetry](docs/screenshot-adoption-cockpit.png)
+**1. The triage assistant under evaluation.** A fictional line, a photo per part, a human decision at the end.
+
+![The triage assistant: start page with scope, limits and on-site architecture](docs/01-triage-assistant.png)
+
+**2. Evaluation bench.** Five models, same 40 cases, gates fixed before the runs. None clears the critical-recall gate, so the verdict is NO GO.
+
+![Evaluation bench: five models compared on critical recall, severity, routing, cost and latency](docs/02-eval-bench.png)
+
+**3. Drift and update gate.** Drift is detected from monthly counters only. A model update is a computed go or no-go.
+
+![Drift monitoring and model update go/no-go table](docs/03-drift-and-update-gate.png)
+
+**4. Adoption cockpit.** Who uses it, how often drafts are accepted, account health and renewal risks (simulated telemetry).
+
+![Adoption cockpit with usage, drafts per week, account health and telemetry allow-list](docs/04-adoption-cockpit.png)
+
+**5. QBR and voice of customer.** The measured gain, what we do not claim, and verbatims tied to themes (simulated study).
+
+![QBR view with minutes per NCR before and after, and voice of customer verbatims](docs/05-qbr-and-voice-of-customer.png)
+
+**6. Handover pack.** What the customer needs to run it without us in a closed zone.
+
+![Handover pack with boundary diagram, one-variable model swap, checklist and fingerprints](docs/06-handover-pack.png)
 
 ## What is real and what is simulated
 - Real: calls to 5 models, 2-stage pipeline (read photo + sheet, retrieve procedure sections with embeddings, draft a schema-validated NCR), 40-case evaluation with gates fixed before the runs, Wilson intervals, the update go/no-go gate (computed from cached runs), fingerprints in the handover pack.
