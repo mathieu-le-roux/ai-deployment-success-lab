@@ -1,4 +1,4 @@
-# success-lab
+# ai-deployment-success-lab
 
 **What happens after the AI demo works.** A post-deployment success toolkit for an NCR (non-conformance report) triage assistant at a fictional naval and aerospace manufacturer, designed for closed, air-gapped deployment.
 
@@ -8,6 +8,10 @@
 - **Handover pack:** fingerprints and run records so the customer team can own it.
 
 Runs on the Mistral API or any local OpenAI-compatible server by changing one variable.
+
+**This is a demo, not a product.** It shows how I would run an AI deployment after go-live.
+
+**Skills demonstrated:** wiring LLM APIs (vision and embeddings), RAG over procedures, schema-validated outputs, a 5-model benchmark with confidence intervals, an update go/no-go gate, swapping to a local OpenAI-compatible server with one variable, and a customer handover pack.
 
 **All data is synthetic.** Photos are AI-generated, procedures and the customer are fictional, and simulated parts are labelled.
 
